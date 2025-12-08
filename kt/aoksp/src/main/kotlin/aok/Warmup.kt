@@ -4,6 +4,7 @@ import kotlin.math.pow
 import kotlin.math.sqrt
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.microseconds
+import kotlin.time.Duration.Companion.seconds
 import kotlin.time.TimeSource
 import kotlin.time.measureTime
 import kotlin.time.measureTimedValue
@@ -16,7 +17,7 @@ sealed interface Warmup {
         context(_: PuzzleInput) override fun run(year: Int, day: Int, puzzles: List<Puz<*, *>>) = Unit
     }
 
-    private class Auto(val history: Int = 5, val sigma: Double = 2.00) : Warmup {
+    private class Auto(val history: Int = 5, val sigma: Double = 2.00, val timelimit: Duration = 10.seconds) : Warmup {
         context(_: PuzzleInput) override fun run(year: Int, day: Int, puzzles: List<Puz<*, *>>) {
             println("Warming up ${puzzles.size} puzzles until latest $history times are within ±${sigma}σ for year $year day $day...")
             val alive = puzzles.withIndex().toMutableList()
@@ -32,6 +33,10 @@ sealed interface Warmup {
                         t[i % t.size] = duration
                         totals[idx] += duration
                         if (!success) remove()
+                        else if(totals[idx] >= timelimit) {
+                            println("year $year day $day ${puz.variant} warmup ($i iterations) timeout after ${totals[idx]}")
+                            remove()
+                        }
                         else if (acceptable(t)) {
                             println("year $year day $day ${puz.variant} warmup ($i iterations) took ${totals[idx]}")
                             remove()
@@ -111,7 +116,7 @@ sealed interface Warmup {
         fun eachFor(duration: Duration): Warmup = DurationPerSolution(duration)
         fun allFor(duration: Duration): Warmup = DurationTotal(duration)
         fun iterations(n: Int): Warmup = Iterations(n)
-        fun auto(history: Int = 7, sigma: Double = 2.00): Warmup = Auto(history, sigma)
+        fun auto(history: Int = 7, sigma: Double = 1.25, timelimit: Duration = 5.seconds): Warmup = Auto(history, sigma, timelimit)
         val none: Warmup = None
 
         private fun runPart(year: Int, day: Int, part: Int, block: () -> Unit) = runCatching { block() }

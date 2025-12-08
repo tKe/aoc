@@ -1,3 +1,5 @@
+import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
+
 plugins {
     alias(libs.plugins.kotlin.jvm)
     alias(libs.plugins.ksp)
@@ -17,6 +19,7 @@ kotlin {
     compilerOptions {
         freeCompilerArgs.addAll(
             "-Xcontext-parameters",
+            "-Xnested-type-aliases",
         )
         optIn.addAll(
             "kotlinx.coroutines.FlowPreview",
@@ -39,9 +42,9 @@ jmh {
     iterations = 3
     warmup = "1s"
     timeOnIteration = "2s"
-    benchmarkMode.addAll("avgt", "ss", "thrpt")
+    benchmarkMode.addAll("avgt")
     timeUnit = "us"
-    includes.add("LongSplit")
+    includes.add("year2025.BenchDay03")
 }
 
 dependencies {
