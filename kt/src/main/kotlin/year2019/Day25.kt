@@ -1,8 +1,7 @@
 package year2019
 
 import aok.PuzDSL
-import aoksp.AoKSolution
-import utils.bfsRoute
+import utils.bfsRouteSeq
 import utils.permute
 import year2019.Day15.Direction
 import year2019.Day15.Direction.*
@@ -13,7 +12,7 @@ fun main() = solveDay(
     25,
 )
 
-@AoKSolution
+//@AoKSolution
 object Day25 : PuzDSL({
 
     data class Room(
@@ -86,7 +85,7 @@ object Day25 : PuzDSL({
             val take: Set<String> = emptySet(),
             val direction: Direction? = null
         )
-        val route = bfsRoute(State(), {
+        val route = bfsRouteSeq(State(), {
             loc == checkpoint
                     && inv.containsAll(wantedItems)
         }) {

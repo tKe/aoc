@@ -146,7 +146,7 @@ fun Iterable<Puz<*, *>>.warmup(warmup: Warmup) = apply {
     }
 }
 context(provider: InputProvider)
-fun Iterable<Puz<*, *>>.warmup(sigma: Double = 1.5, window: Int = 10) = warmup(aok.Warmup.auto(window, sigma))
+fun Iterable<Puz<*, *>>.warmup(sigma: Double = 1.25, window: Int = 10) = warmup(aok.Warmup.auto(window, sigma))
 
 context(provider: InputProvider)
 fun Iterable<Puz<*, *>>.warmup(iterations: Int) = warmup(aok.Warmup.iterations(iterations))

@@ -7,8 +7,8 @@ import aok.lines
 import aok.solveAll
 import aok.warmup
 import aoksp.AoKSolution
-import utils.bfs
-import utils.bfsRoute
+import utils.bfsSeq
+import utils.bfsRouteSeq
 import utils.splitOnce
 import year2024.Day18.neighboursIn
 import kotlin.time.Duration.Companion.seconds
@@ -18,7 +18,7 @@ object Day18 {
     context(_: PuzzleInput) fun part1(): Int {
         val (dim, count) = if (lines.size < 30) 6 to 12 else 70 to 1024
         val bytes = lines.take(count).map { it.splitOnce(",", String::toInt) }.toSet()
-        return bfs(0 to 0, { equals(dim to dim) }) { neighboursIn(dim) { it !in bytes } }
+        return bfsSeq(0 to 0, { equals(dim to dim) }) { neighboursIn(dim) { it !in bytes } }
     }
 
     context(_: PuzzleInput) fun part2(): String {
@@ -48,7 +48,7 @@ object Day18 {
     private fun route(
         dim: Int,
         bytes: MutableSet<Pair<Int, Int>>
-    ) = bfsRoute(0 to 0, { equals(dim to dim) }) {
+    ) = bfsRouteSeq(0 to 0, { equals(dim to dim) }) {
         neighboursIn(dim) { it !in bytes }
     }.toSet()
 
@@ -65,7 +65,7 @@ object Day18BinarySearch {
     context(_: PuzzleInput) fun part1(): Int {
         val (dim, count) = if (lines.size < 30) 6 to 12 else 70 to 1024
         val bytes = lineSeq.take(count).map { it.splitOnce(",", String::toInt) }.toSet()
-        return bfs(0 to 0, { equals(dim to dim) }) { neighboursIn(dim) { it !in bytes } }
+        return bfsSeq(0 to 0, { equals(dim to dim) }) { neighboursIn(dim) { it !in bytes } }
     }
 
     context(_: PuzzleInput) fun part2(): String {
@@ -76,7 +76,7 @@ object Day18BinarySearch {
         fun check(idx: Int): Boolean {
             if (idx <= bytes.size) return true
             val extraBytes = byteStream.subList(bytes.size, idx).toSet()
-            val res = bfs(0 to 0, { equals(dim to dim) }, noRoute = { -1 }) {
+            val res = bfsSeq(0 to 0, { equals(dim to dim) }, noRoute = { -1 }) {
                 neighboursIn(dim) { it !in bytes && it !in extraBytes }
             }
             if (res != -1) {

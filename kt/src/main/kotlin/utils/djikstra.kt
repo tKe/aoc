@@ -2,11 +2,11 @@ package utils
 
 import java.util.*
 
-inline fun <T, C: Comparable<C>> dijkstra(
+inline fun <T: Any, C: Comparable<C>> dijkstra(
     start: T,
     isEnd: (T) -> Boolean,
     crossinline cost: (T) -> C,
-    crossinline choices: suspend SequenceScope<T>.(T) -> Unit
+    crossinline choices: (T) -> Iterable<T>
 ): T {
     val bests = mutableMapOf<T, C>()
     val pending = PriorityQueue<T>(compareBy { cost(it) })
@@ -14,8 +14,7 @@ inline fun <T, C: Comparable<C>> dijkstra(
     while(pending.isNotEmpty()) {
         val current = pending.poll()
         if(isEnd(current)) return current
-        val opts = sequence { choices(current) }.toList()
-        for(next in opts) {
+        for(next in choices(current)) {
             val c = cost(next)
             if(next !in bests || bests[next]!! > c){
                 bests[next] = c

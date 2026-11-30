@@ -28,7 +28,7 @@ sealed interface PuzzleInput {
 
     private class Impl(override val input: String) : PuzzleInput {
         override val lines = input.lines()
-        override val lineSeq = lines.asSequence()
+        override val lineSeq = input.lineSequence()
         override fun toString() = "\"${input.replace("\"", "\\\"")}\""
     }
 }

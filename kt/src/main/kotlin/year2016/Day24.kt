@@ -4,7 +4,7 @@ import aok.PuzDSL
 import aok.PuzzleInput
 import aok.Warmup
 import aoksp.AoKSolution
-import utils.bfs
+import utils.bfsSeq
 import kotlin.time.Duration.Companion.seconds
 
 @AoKSolution
@@ -32,7 +32,7 @@ object Day24 : PuzDSL({
         val start = chars.indexOf('0')
         val pois = chars.indicesOf { it.isDigit() }
 
-        val distances = pois.orderedPairs().associateWith { (a, b) -> bfs(a, b::equals, Int::moves) }
+        val distances = pois.orderedPairs().associateWith { (a, b) -> bfsSeq(a, b::equals, Int::moves) }
         infix fun Int.distanceTo(other: Int) = distances.getValue(if (this < other) this to other else other to this)
 
         // todo: non-brute-force?

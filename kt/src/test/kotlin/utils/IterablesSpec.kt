@@ -4,12 +4,18 @@ import io.kotest.core.spec.style.FreeSpec
 import io.kotest.matchers.collections.shouldContainExactlyInAnyOrder
 
 class IterablesSpec : FreeSpec({
-    fun <T> Sequence<List<T>>.repr() = map { it.joinToString("") }.toSet()
+    fun <T> Sequence<List<T>>.repr() = map { it.joinToString("") }.toList()
 
     "permute" - {
         // permutations(range(3)) --> 012 021 102 120 201 210
         "simple" {
             (0..2).permute().repr() shouldContainExactlyInAnyOrder "012 021 102 120 201 210".split(' ')
+        }
+        "arr" {
+            val arr = Array(3) { it }
+            buildList {
+                arr.visitPermutations { add(it.joinToString("")) }
+            } shouldContainExactlyInAnyOrder "012 021 102 120 201 210".split(' ')
         }
     }
 

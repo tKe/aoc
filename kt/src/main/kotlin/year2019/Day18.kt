@@ -75,9 +75,11 @@ object Day18 : PuzDSL({
         }
 
         return dijkstra(State(), { it.locked.isEmpty() }, State::totalCost) {
-            for ((idx, node) in it.nodes.withIndex()) {
-                for ((key, dist) in reachableKeys(node, it.locked)) {
-                    yield(it.unlock(idx, key, dist))
+            buildList {
+                for ((idx, node) in it.nodes.withIndex()) {
+                    for ((key, dist) in reachableKeys(node, it.locked)) {
+                        add(it.unlock(idx, key, dist))
+                    }
                 }
             }
         }.totalCost
@@ -126,4 +128,3 @@ object Day18 : PuzDSL({
         operator fun minus(bit: Int) = IntSet(bits and 1.shl(bit).inv())
     }
 }
-

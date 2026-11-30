@@ -3,6 +3,7 @@ package year2019
 import aok.PuzDSL
 import aoksp.AoKSolution
 import utils.bfs
+import utils.bfsSeq
 
 fun main() = solveDay(
     20,
@@ -60,7 +61,7 @@ object Day20 : PuzDSL({
         val zz = donut.findPortal("ZZ").single()
 
         bfs(aa, zz::equals) {
-            neighbours.filter(donut::containsKey) + listOfNotNull(portals[this@bfs])
+            it.neighbours.filter(donut::containsKey) + listOfNotNull(portals[it])
         }
     }
 
@@ -77,8 +78,7 @@ object Day20 : PuzDSL({
         val zz = donut.findPortal("ZZ").single()
         val (inner, outer) = donut.links().partition()
 
-        bfs(aa to 0, (zz to 0)::equals) {
-            val (pos, layer) = this
+        bfs(aa to 0, (zz to 0)::equals) { (pos, layer) ->
             pos.neighbours.filter(donut::containsKey).map { it to layer } + listOfNotNull(
                 inner[pos]?.to(layer + 1),
                 if(layer > 0) outer[pos]?.to(layer - 1) else null
@@ -87,7 +87,7 @@ object Day20 : PuzDSL({
     }
 }) {
     data class Int2(val x: Int, val y: Int) {
-        val neighbours get() = sequenceOf(copy(x = x - 1), copy(x = x + 1), copy(y = y - 1), copy(y = y + 1))
+        val neighbours get() = listOf(copy(x = x - 1), copy(x = x + 1), copy(y = y - 1), copy(y = y + 1))
     }
     sealed interface Cell
     data object Corridor : Cell

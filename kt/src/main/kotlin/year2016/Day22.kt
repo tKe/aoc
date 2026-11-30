@@ -3,8 +3,8 @@ package year2016
 import aok.PuzDSL
 import aok.Warmup
 import aoksp.AoKSolution
-import utils.bfs
-import utils.bfsRoute
+import utils.bfsSeq
+import utils.bfsRouteSeq
 
 @AoKSolution
 object Day22 : PuzDSL({
@@ -50,9 +50,9 @@ object Day22 : PuzDSL({
             yield(minus(width))
         }.filter { it in nodes.indices && it !in walls }
 
-        bfsRoute(maxX, 0::equals, Int::neighbours).zipWithNext()
+        bfsRouteSeq(maxX, 0::equals, Int::neighbours).zipWithNext()
             .fold(nodes.indexOfFirst { it.used == 0 } to 0) { (gap, steps), (data, dest) ->
-                val gapSteps = bfs(gap, dest::equals) { neighbours().filterNot(data::equals) }
+                val gapSteps = bfsSeq(gap, dest::equals) { neighbours().filterNot(data::equals) }
                 data to steps + gapSteps + 1
             }.second
     }

@@ -2,7 +2,7 @@ package utils
 
 import java.util.*
 
-fun <T> Iterable<T>.permute() = sequence {
+fun <T> Iterable<T>.permuteSeq() = sequence {
     val list = toMutableList()
     fun swap(i: Int, j: Int) = list[i].let {
         list[i] = list[j]
@@ -15,6 +15,37 @@ fun <T> Iterable<T>.permute() = sequence {
     while (i < list.size) if (c[i] < i) {
         if (i % 2 == 0) swap(0, i) else swap(c[i], i)
         yield(list)
+        c[i]++
+        i = 1
+    } else c[i++] = 0
+}
+
+fun <T> Iterable<T>.permute() = sequence {
+    val list = toMutableList()
+    fun swap(i: Int, j: Int) {
+        val tmp = list[i]
+        list[i] = list[j]
+        list[j] = tmp
+    }
+    permute(list.size, ::swap) { yield(list as List<T>) }
+}
+
+fun <T> Array<T>.visitPermutations(f: (Array<T>) -> Unit) {
+    fun swap(i: Int, j: Int) {
+        val tmp = get(i)
+        set(i, get(j))
+        set(j, tmp)
+    }
+    permute(size, ::swap) { f(this) }
+}
+
+private inline fun permute(size: Int, swap: (Int, Int) -> Unit, f:() -> Unit) {
+    val c = IntArray(size)
+    f()
+    var i = 1
+    while (i < size) if (c[i] < i) {
+        if (i % 2 == 0) swap(0, i) else swap(c[i], i)
+        f()
         c[i]++
         i = 1
     } else c[i++] = 0
@@ -91,3 +122,5 @@ inline fun List<String>.sumOfEachCharIndexed(block: (x: Int, y: Int, c: Char) ->
 @PublishedApi
 internal operator fun IntArray.set(indices: IntRange, value: Int) =
     Arrays.fill(this, indices.first, indices.last + 1, value)
+
+fun <T> List<T>.subList(fromIndex: Int) = subList(fromIndex, size)

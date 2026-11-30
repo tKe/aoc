@@ -23,16 +23,18 @@ object Day17 : PuzDSL({
     ) = dijkstra(Crucible(), {
         it.speed >= minSpeed && reachedFactory(it)
     }, Crucible::heatloss) {
-        suspend fun SequenceScope<Crucible>.tryMove(dir: Direction) = it.move(dir).let { next ->
-            next.heatloss = it.heatloss + (getOrNull(next.y)?.getOrNull(next.x) ?: return)
-            yield(next)
-        }
+        buildList {
+            fun tryMove(dir: Direction): Unit = it.move(dir).let { next ->
+                next.heatloss = it.heatloss + (this@route.getOrNull(next.y)?.getOrNull(next.x) ?: return)
+                add(next)
+            }
 
-        if (it.speed == 0) for (d in Direction.entries) tryMove(d)
-        if (it.speed in 1..<maxSpeed) tryMove(it.direction)
-        if (it.speed >= minSpeed) {
-            tryMove(it.direction.turnLeft)
-            tryMove(it.direction.turnRight)
+            if (it.speed == 0) for (d in Direction.entries) tryMove(d)
+            if (it.speed in 1..<maxSpeed) tryMove(it.direction)
+            if (it.speed >= minSpeed) {
+                tryMove(it.direction.turnLeft)
+                tryMove(it.direction.turnRight)
+            }
         }
     }.heatloss
 

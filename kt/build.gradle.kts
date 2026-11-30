@@ -61,5 +61,7 @@ dependencies {
     implementation("org.openjdk.jmh:jmh-core:1.37")
     implementation(libs.fastutils)
 
+    implementation("tools.aqua:z3-turnkey:4.14.1")
+
     testImplementation(libs.bundles.kotest)
 }

@@ -115,3 +115,7 @@ object Day12Recurse : PuzDSL({
 @Suppress("FunctionName")
 fun <T, R> CachedDeepRecursiveFunction(block: suspend DeepRecursiveScope<T, R>.(T) -> R) =
     mutableMapOf<T, R>().run { DeepRecursiveFunction { getOrPut(it) { block(it) } } }
+
+@Suppress("FunctionName")
+fun <T, R> CachedDeepRecursiveFunction(key: (T) -> Any, block: suspend DeepRecursiveScope<T, R>.(T) -> R) =
+    mutableMapOf<Any, R>().run { DeepRecursiveFunction { getOrPut(key(it)) { block(it) } } }
